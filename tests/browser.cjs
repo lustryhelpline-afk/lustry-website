@@ -6,8 +6,8 @@ const fsp = require('node:fs/promises');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const conceptCollections={
- tshirts:['rn-cotton','rn-dry','rn-eco','rn-ultra','polo-dry','polo-eco','polo-ultra','polo-men','polo-emb','os-tee'],
- hoodies:['hd-custom','hd-eco','hd-emb','sw-crew','jk-eco','jk-embeco','hd-ultra','jk-high'],
+ tshirts:['rn-cotton','rn-dry','rn-eco','rn-ultra','polo-dry','polo-eco','polo-ultra','polo-men','polo-emb','os-tee','rn-ivory-combed','rn-sage-bio','rn-rust-matty','rn-sky-interlock','rn-wine-pc','rn-charcoal-heavy','polo-teal-pique','polo-burgundy-pc','polo-royal-double','polo-white-tipped','polo-dustypink-pique','os-stone-heavy','os-lilac-bio','os-olive-interlock','os-black-drop','os-coral-pc','df-cobalt-knit','df-forest-dotnet','df-orange-performance','df-white-sarina'],
+ hoodies:['hd-custom','hd-eco','hd-emb','sw-crew','jk-eco','jk-embeco','hd-ultra','jk-high','hd-black-fleece','hd-wine-fleece','hd-mustard-fleece','hd-sage-terry','hd-teal-brushed','hd-lavender-blend','hd-royal-fleece','hd-ivory-terry','hd-sunshine-tiedye','hd-coral-tiedye','hz-purple-washed','hz-black-fleece','hz-ash-brushed','hz-navy-blend','hz-forest-terry','hz-stone-fleece','sw-charcoal-brushed','sw-dustyblue-blend','sw-rust-terry','sw-plum-fleece','sw-olive-terry','sw-offwhite-brushed'],
  jerseys:['js-v1','js-v2','js-polo','js-rn'],
  accessories:['cap','rainsuit','raincoat','umb-fold','umb-long'],
  gifts:['sipper','photoprint','frame'],
@@ -15,6 +15,7 @@ const conceptCollections={
 };
 const conceptIds=Object.values(conceptCollections).flat();
 const conceptPath=id=>'assets/products/'+id+'.webp';
+const newApparelIds=[...conceptCollections.tshirts.slice(10),...conceptCollections.hoodies.slice(8)];
 let BASE = process.env.LUSTRY_TEST_BASE;
 let server;
 async function startLocalServer() {
@@ -176,12 +177,13 @@ async function fillEnquiry(page) {
   await page.locator('[data-home-cat="tshirts"]').click();
   assert.equal(await page.locator('#home-style-filters').isVisible(),true);
   await page.locator('[data-home-style="polo"]').click();
-  assert.equal(await page.locator('#featured-grid .product-card').count(),5);
+  assert.equal(await page.locator('#featured-grid .product-card').count(),10);
   await page.reload();
   assert.equal(await page.locator('[data-home-style="polo"]').getAttribute('aria-pressed'),'true');
-  assert.equal(await page.locator('#featured-grid .product-card').count(),5);
+  assert.equal(await page.locator('#featured-grid .product-card').count(),10);
   await page.locator('[data-home-style="dryfit"]').click();
   assert.ok((await page.locator('#featured-grid').innerText()).includes('Dry-fit'));
+  for(const id of ['df-cobalt-knit','df-forest-dotnet','df-orange-performance','df-white-sarina'])assert.equal(await page.locator('#featured-grid .product-photo[href="product.html?id='+id+'"]').count(),1,'structured Dry-Fit home style '+id);
   await page.goto(BASE+'/index.html?cat=merch');
   assert.equal(await page.locator('#featured-grid .product-card').count(),0);
   await page.getByRole('link',{name:'Build a merchandise brief'}).click();
@@ -249,11 +251,11 @@ async function fillEnquiry(page) {
   assert.equal(await page.locator('#tshirt-subfilters').isVisible(),true);
   await page.locator('[data-style="polo"]').click();
   assert.equal(new URL(page.url()).searchParams.get('style'),'polo');
-  assert.equal(await page.locator('#shop-grid .product-card').count(),5);
+  assert.equal(await page.locator('#shop-grid .product-card').count(),10);
   await page.reload();
   assert.equal(await categories.locator('[data-cat="tshirts"]').getAttribute('aria-current'),'true');
   assert.equal(await page.locator('[data-style="polo"]').getAttribute('aria-pressed'),'true');
-  assert.equal(await page.locator('#shop-grid .product-card').count(),5);
+  assert.equal(await page.locator('#shop-grid .product-card').count(),10);
   await categories.locator('[data-cat=""]').click();
   assert.equal(new URL(page.url()).searchParams.has('cat'),false);
   assert.equal(new URL(page.url()).searchParams.has('style'),false);
@@ -266,12 +268,13 @@ async function fillEnquiry(page) {
   const all=await page.locator('.product-card').count();assert.ok(all>=4);
   await page.locator('[data-style=polo]').click();assert.ok(await page.locator('.product-card').count()>=1);assert.ok(await page.locator('.product-card').count()<all);
   await page.locator('[data-style=dryfit]').click();assert.ok(await page.locator('.product-card').count()>=1);
+  for(const id of ['df-cobalt-knit','df-forest-dotnet','df-orange-performance','df-white-sarina'])assert.equal(await page.locator('#shop-grid .product-photo[href="product.html?id='+id+'"]').count(),1,'structured Dry-Fit shop style '+id);
   await page.locator('#shop-search').fill('no-match-<img src=x onerror=alert(1)>');
   assert.equal(await page.locator('.product-card').count(),0);
   assert.ok(await page.locator('#shop-grid').innerText().then(t=>t.includes('No matches')));
  });
  await run('new category filters expose their complete uploaded collections on home and shop',async({page})=>{
-  const expected={tshirts:10,hoodies:8,jerseys:4,bags:102,accessories:5,gifts:3,print:6};
+  const expected={tshirts:30,hoodies:30,jerseys:4,bags:102,accessories:5,gifts:3,print:6};
   for(const [route,grid,attribute]of [['/index.html','#featured-grid','data-home-cat'],['/shop.html','#shop-grid','data-cat']]){
    await page.goto(BASE+route);
    for(const [category,count]of Object.entries(expected)){
@@ -310,12 +313,12 @@ async function fillEnquiry(page) {
   assert.ok((await image.getAttribute('src')).endsWith('/bag-101.jpg'));
   assert.equal(await image.evaluate(img=>img.naturalWidth>0),true);
  });
- await run('all 138 visible products have distinct delivered image paths and bytes',async({page})=>{
+ await run('all 180 visible products have distinct delivered image paths and bytes',async({page})=>{
   await page.goto(BASE+'/shop.html');
   const images=await page.locator('#shop-grid .product-photo').evaluateAll(links=>links.map(link=>({id:new URL(link.href).searchParams.get('id'),src:link.querySelector('img').getAttribute('src')})));
-  assert.equal(images.length,138,'complete visible catalogue');
-  assert.equal(new Set(images.map(image=>image.id)).size,138);
-  assert.equal(new Set(images.map(image=>image.src)).size,138,'a different product must never reuse the same image path');
+  assert.equal(images.length,180,'complete visible catalogue');
+  assert.equal(new Set(images.map(image=>image.id)).size,180);
+  assert.equal(new Set(images.map(image=>image.src)).size,180,'a different product must never reuse the same image path');
   assert.deepEqual(images.filter(image=>conceptIds.includes(image.id)).map(image=>image.id).sort(),[...conceptIds].sort());
   const hashes=new Map();
   for(let offset=0;offset<images.length;offset+=12){
@@ -333,7 +336,7 @@ async function fillEnquiry(page) {
    }));
    for(const image of delivered){assert.ok(!hashes.has(image.hash),'image bytes repeated between '+image.id+' and '+hashes.get(image.hash));hashes.set(image.hash,image.id);}
   }
-  assert.equal(hashes.size,138,'unique artwork across the complete catalogue');
+  assert.equal(hashes.size,180,'unique artwork across the complete catalogue');
   const dimensions=await page.evaluate(async paths=>Promise.all(paths.map(async src=>{const image=new Image();image.src=src;await image.decode();return {src,width:image.naturalWidth,height:image.naturalHeight};})),conceptIds.map(conceptPath));
   for(const image of dimensions)assert.ok(image.width>=480&&image.height>=480,'adequate decodable resolution for '+image.src);
  });
@@ -350,7 +353,7 @@ async function fillEnquiry(page) {
    assert.ok(!/\bin stock\b|same[- ]day delivery/i.test(await page.locator('#product-detail').innerText()),'no invented fulfilment '+id);
   }
  });
- await run('quick view keeps all 36 product concepts distinct and labels generated imagery',async({page})=>{
+ await run('quick view keeps all 78 product concepts distinct without image badges',async({page})=>{
   const dialog=page.getByRole('dialog',{name:'Quick view',exact:true});
   for(const [category,ids]of Object.entries(conceptCollections)){
    await page.goto(BASE+'/shop.html?cat='+category);
@@ -422,6 +425,104 @@ async function fillEnquiry(page) {
     const sent=state.requests.filter(r=>r.url.includes('/submit-order')).at(-1);
     assert.equal(sent.body.order.product,'merch');assert.ok(sent.body.order.design.includes('Sublimation Sipper Bottle'));
    }
+  }
+ });
+ await run('new apparel remains quote-only and distinct requested colours render accurately',async({page})=>{
+  await page.goto(BASE+'/shop.html');
+  const products=await page.evaluate(ids=>ids.map(id=>window.LUSTRY_CATALOG.find(p=>p.id===id)),newApparelIds);
+  assert.equal(products.length,42);
+  assert.equal(new Set(products.map(p=>[p.style,p.fabric,p.gsm,...p.colors].join('|'))).size,42,'each new colour/style/material reference is distinct');
+  for(const product of products){
+   assert.equal(product.demo_price,null,'no fabricated price '+product.id);
+   assert.equal(product.inventory_confirmed,false,'no fabricated stock '+product.id);
+   assert.equal(product.specifications_confirmed,false,'fabric/GSM are requested specifications '+product.id);
+   assert.equal(product.minq,1,'single-piece reference unit does not become a 25-piece pack '+product.id);
+   assert.ok(Number.isInteger(product.gsm)&&product.gsm>=90&&product.gsm<=400,'sensible target GSM '+product.id);
+   assert.equal(product.colors.length,1,'each product image depicts its selected colour '+product.id);
+   assert.match(product.spec,/GSM target.*requested specification.*confirmed with quotation/i);
+  }
+  const cards=await page.locator('#shop-grid .product-card').evaluateAll((cards,ids)=>cards.filter(card=>ids.includes(new URL(card.querySelector('.product-photo').href).searchParams.get('id'))).map(card=>card.innerText),newApparelIds);
+  assert.equal(cards.length,42);for(const text of cards){assert.match(text,/Request price/i);assert.doesNotMatch(text,/₹|\bAI CONCEPT\b|\bin stock\b/i);}
+  for(const [id,colour,rgb]of [['rn-sage-bio','Sage','rgb(167, 182, 155)'],['polo-dustypink-pique','Dusty Pink','rgb(202, 156, 166)'],['os-lilac-bio','Lilac','rgb(178, 161, 201)'],['hz-purple-washed','Washed Purple','rgb(129, 115, 141)'],['hz-ash-brushed','Ash Grey','rgb(169, 173, 176)'],['hd-coral-tiedye','Coral / White','rgb(220, 150, 140)']]){
+   await page.goto(BASE+'/product.html?id='+id);
+   assert.equal(await page.locator('[data-colour="'+colour+'"] span').evaluate(el=>getComputedStyle(el).backgroundColor),rgb,'actual swatch colour '+id);
+   assert.equal(await page.locator('#add-demo-cart').count(),0,'quote-only product cannot be added as a priced retail item '+id);
+   assert.match(await page.locator('.detail-price').innerText(),/Request price/i);
+   assert.match(await page.locator('#product-quote').innerText(),/Request quotation.*25/i);
+   assert.match(await page.locator('#product-detail .notice').innerText(),/fabric, GSM, colour, sizes, price and stock are not confirmed/i);
+  }
+  await page.evaluate(()=>localStorage.setItem('lustry_demo_cart_v3',JSON.stringify([{id:'rn-sage-bio',color:'Sage',size:'M',quantity:1},{id:'rn-cotton',color:'White',size:'M',quantity:1}])));
+  await page.goto(BASE+'/cart.html');
+  assert.equal(await page.locator('.cart-row').count(),1,'saved visitor data cannot turn quote-only products into priced cart items');
+  assert.match(await page.locator('.cart-row h3').innerText(),/Premium Cotton Round Neck/i);
+  assert.equal(await page.getByRole('button',{name:'Checkout not yet available'}).isDisabled(),true);
+ });
+ await run('fabric colour and GSM filters persist reset and fit narrow layouts',async({page})=>{
+  const ids=()=>page.locator('#shop-grid .product-photo').evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get('id')));
+  await page.goto(BASE+'/shop.html?cat=tshirts');
+  await page.locator('#catalogue-filters summary').click();
+  await page.locator('#shop-fabric').selectOption('Combed Cotton');
+  await page.locator('#shop-color').selectOption('Ivory');
+  await page.locator('#shop-gsm').selectOption('180');
+  assert.deepEqual(await ids(),['rn-ivory-combed']);
+  for(const [key,value]of [['cat','tshirts'],['fabric','Combed Cotton'],['color','Ivory'],['gsm','180']])assert.equal(new URL(page.url()).searchParams.get(key),value);
+  assert.match(await page.locator('#result-count').innerText(),/^1 PIECES/);
+  await page.reload();
+  assert.equal(await page.locator('#catalogue-filters').evaluate(el=>el.open),true);
+  assert.equal(await page.locator('#shop-fabric').inputValue(),'Combed Cotton');
+  assert.equal(await page.locator('#shop-color').inputValue(),'Ivory');
+  assert.equal(await page.locator('#shop-gsm').inputValue(),'180');
+  assert.deepEqual(await ids(),['rn-ivory-combed']);
+  await page.locator('#shop-search').fill('nonexistent-<img src=x onerror=alert(1)>');
+  assert.equal((await ids()).length,0);assert.equal(await page.locator('#shop-grid img[src=x]').count(),0);
+  await page.locator('#shop-grid [data-clear-catalogue]').click();
+  assert.equal((await ids()).length,30);assert.equal(await page.locator('#shop-search').inputValue(),'');
+  for(const key of ['q','fabric','color','gsm','style'])assert.equal(new URL(page.url()).searchParams.has(key),false);
+  assert.equal(new URL(page.url()).searchParams.get('cat'),'tshirts','clearing refinements preserves current category');
+  await page.locator('#shop-search').fill('Sage');assert.deepEqual(await ids(),['rn-sage-bio'],'colour words are searchable');
+  await page.locator('#shop-clear-filters').click();
+  await page.locator('#shop-fabric').selectOption('Combed Cotton');await page.locator('#shop-color').selectOption('Ivory');await page.locator('#shop-gsm').selectOption('180');
+  await page.locator('[data-cat="hoodies"]').click();
+  assert.equal((await ids()).length,30,'category switch clears stale refinements');
+  for(const key of ['fabric','color','gsm'])assert.equal(new URL(page.url()).searchParams.has(key),false);
+  await page.locator('#shop-search').fill('340 GSM');assert.equal((await ids()).length,7,'target GSM is searchable');
+  await page.locator('#shop-clear-filters').click();
+  await page.goto(BASE+'/shop.html?cat=tshirts&fabric=unknown&color=unknown&gsm=999');
+  assert.equal((await ids()).length,30,'unsupported URL filter values cannot hide the catalogue');
+  for(const key of ['fabric','color','gsm'])assert.equal(new URL(page.url()).searchParams.has(key),false);
+  for(const width of [320,390]){
+   await page.setViewportSize({width,height:780});await page.goto(BASE+'/shop.html?cat=hoodies&fabric=Cotton+Fleece&color=Plum&gsm=340');
+   assert.deepEqual(await ids(),['sw-plum-fleece']);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'expanded refinements fit '+width);
+   for(const control of ['#shop-fabric','#shop-color','#shop-gsm','#shop-clear-filters']){
+    const bounds=await page.locator(control).boundingBox();assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width,'filter control fits '+control+' at '+width);
+   }
+   await page.locator('#shop-clear-filters').click();assert.equal((await ids()).length,30);
+  }
+ });
+ await run('apparel quotation handoff preserves zip crew fabric GSM colour and manufacturing MOQ',async({page,state})=>{
+  for(const [id,category,key,style,fabric,gsm,colour]of [['hz-purple-washed','hoodies','hoodie','Zip-up Hoodie','French Terry','320','Washed Purple'],['sw-plum-fleece','hoodies','hoodie','Crewneck Sweatshirt','Cotton Fleece','340','Plum'],['rn-sage-bio','apparel','tee','Round Neck T-Shirt','Bio-washed Cotton','180','Sage']]){
+   await page.goto(BASE+'/product.html?id='+id);
+   await page.locator('[data-colour="'+colour+'"]').click();await page.locator('[data-size="L"]').click();
+   await page.locator('#product-qty').fill('1');
+   const href=await page.locator('#product-quote').getAttribute('href');
+   assert.equal(new URL(href,BASE).searchParams.get('color'),colour);assert.equal(new URL(href,BASE).searchParams.get('size'),'L');
+   await page.locator('#product-quote').click();await page.waitForLoadState('load');
+   assert.equal(await page.locator('#q-category').inputValue(),category);assert.equal(await page.locator('#q-style').inputValue(),style);
+   assert.equal(await page.locator('#q-fabric').inputValue(),fabric);assert.equal(await page.locator('#q-gsm').inputValue(),gsm);
+   assert.equal(await page.locator('#custom-form [name=color]').inputValue(),colour);
+   assert.equal(await page.locator('#q-qty').inputValue(),'25','single-piece catalogue quantity becomes manufacturing MOQ');
+   assert.equal(await page.locator('#q-qty').getAttribute('min'),'25');
+   const brief=await page.locator('#custom-form [name=design]').inputValue();
+   for(const text of [id,style,fabric,colour,'Target GSM: '+gsm,'Preferred size: L'])assert.ok(brief.includes(text),'requested specification survives '+text);
+   await fillEnquiry(page);const before=state.requests.filter(r=>r.url.includes('/submit-order')).length;
+   await page.locator('#q-qty').fill('24');await page.locator('#custom-submit').click();
+   assert.equal(state.requests.filter(r=>r.url.includes('/submit-order')).length,before,'under-MOQ quantity never submits');
+   await page.locator('#q-qty').fill('25');await page.locator('#custom-submit').click();
+   await page.waitForFunction(()=>document.querySelector('#enquiry-response').textContent.includes('LOCAL-MOCK-ONLY'));
+   const sent=state.requests.filter(r=>r.url.includes('/submit-order')).at(-1).body.order;
+   assert.equal(sent.product,key);assert.equal(sent.style,style);assert.equal(sent.fabric,fabric);assert.equal(sent.gsm,gsm);assert.equal(sent.color,colour);assert.equal(sent.quantity,25);
+   assert.ok(sent.design.includes(id));
   }
  });
  await run('Studio links are restricted to matching T-shirt and bag templates',async({page})=>{

@@ -24,7 +24,8 @@ The local Wrangler preview serves the built public bundle on port 8787. See [DEP
 
 ## Implemented behaviour
 
-- Searchable catalogue, category/style filters, sorting, product detail and a visitor-local demo bag.
+- Searchable catalogue with category, style, fabric, colour and target-GSM filters, sorting, product detail and a visitor-local demo bag.
+- 60 apparel references: 30 T-shirts and 30 hoodies, sweatshirts and jackets. New PDF-inspired colour/fabric references are quotation-only, with an individual product image for each entry.
 - T-Shirts contains Round Neck, Polo, Oversized and Dry-Fit; Polo is not a main category.
 - Hoodies & Sweatshirts, Bags & Backpacks, and a quotation-only Corporate Merchandise section.
 - Manufacturing enquiry starts at 25 pieces; discounts are 100–199: 5%, 200–499: 20%, 500+: 25%.
@@ -37,6 +38,8 @@ The local Wrangler preview serves the built public bundle on port 8787. See [DEP
 ## Retail and artwork boundaries
 
 All current catalogue products have unconfirmed inventory. Numeric retail prices are marked demo prices; they are not approved Lustry offers. Quantity 1 is allowed in the demo bag, but no retail order or payment is created. Checkout remains disabled. No same-day delivery or stock claim is made.
+
+New apparel references show Request price, carry requested fabric/GSM specifications, and cannot be added to the demo bag. The manufacturing enquiry starts at 25 pieces and carries the selected style, colour, fabric and target GSM for team review.
 
 Studio images are local previews only. PNG/JPEG/WebP files stay in the visitor's browser, are not stored in browser storage, and are not uploaded or sent with the enquiry. Only the text/specification brief transfers through session storage. AI image generation is not connected; mockups are never labelled production-ready artwork. Original files must be coordinated with Lustry after enquiry submission.
 

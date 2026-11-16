@@ -1,6 +1,6 @@
-/* ZIP catalogue prices remain demo references; inventory requires Lustry confirmation.
-   Legacy entries preserve existing product URLs and saved bag selections.
-   Oversized remains visible as a T-Shirt subcategory. No retail offers or stock schema is emitted. */
+/* Catalogue images and specifications are references; final quotation and availability require Lustry confirmation.
+   New PDF-inspired apparel concepts are quote-only and carry requested, unconfirmed specifications.
+   Legacy entries preserve product URLs and saved bag selections. No retail offers or stock schema is emitted. */
 window.LUSTRY_CATALOG = [
   {
     "id": "rn-cotton",
@@ -246,6 +246,631 @@ window.LUSTRY_CATALOG = [
     "image_kind": "ai-concept"
   },
   {
+    "id": "os-tee",
+    "name": "The Relaxed Oversized Tee",
+    "cat": "tshirts",
+    "subcat": "oversized",
+    "fabric": "Oversized • cotton",
+    "spec": "220 GSM reference",
+    "demo_price": 549,
+    "img": "assets/products/os-tee.webp",
+    "fallback": "assets/products/os-tee.webp",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Stone",
+      "Forest",
+      "Black"
+    ],
+    "inventory_confirmed": false,
+    "legacy": true,
+    "hidden_from_catalog": false,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "rn-ivory-combed",
+    "name": "Ivory Combed Cotton T-Shirt",
+    "cat": "tshirts",
+    "subcat": "round-neck",
+    "style": "Round Neck T-Shirt",
+    "fabric": "Combed Cotton",
+    "gsm": 180,
+    "spec": "180 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/rn-ivory-combed.webp",
+    "fallback": "assets/products/rn-ivory-combed.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Ivory"
+    ],
+    "color_hex": {
+      "Ivory": "#eee9de"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "rn-sage-bio",
+    "name": "Sage Bio-Washed Cotton T-Shirt",
+    "cat": "tshirts",
+    "subcat": "round-neck",
+    "style": "Round Neck T-Shirt",
+    "fabric": "Bio-washed Cotton",
+    "gsm": 180,
+    "spec": "180 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/rn-sage-bio.webp",
+    "fallback": "assets/products/rn-sage-bio.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Sage"
+    ],
+    "color_hex": {
+      "Sage": "#a7b69b"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "rn-rust-matty",
+    "name": "Rust Cotton Matty T-Shirt",
+    "cat": "tshirts",
+    "subcat": "round-neck",
+    "style": "Round Neck T-Shirt",
+    "fabric": "Cotton Matty",
+    "gsm": 200,
+    "spec": "200 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/rn-rust-matty.webp",
+    "fallback": "assets/products/rn-rust-matty.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Rust"
+    ],
+    "color_hex": {
+      "Rust": "#a95437"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "rn-sky-interlock",
+    "name": "Sky Blue Interlock Cotton T-Shirt",
+    "cat": "tshirts",
+    "subcat": "round-neck",
+    "style": "Round Neck T-Shirt",
+    "fabric": "Cotton Interlock",
+    "gsm": 220,
+    "spec": "220 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/rn-sky-interlock.webp",
+    "fallback": "assets/products/rn-sky-interlock.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Sky Blue"
+    ],
+    "color_hex": {
+      "Sky Blue": "#8dbdda"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "rn-wine-pc",
+    "name": "Wine Cotton-Blend T-Shirt",
+    "cat": "tshirts",
+    "subcat": "round-neck",
+    "style": "Round Neck T-Shirt",
+    "fabric": "Polyester-Cotton (PC)",
+    "gsm": 180,
+    "spec": "180 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/rn-wine-pc.webp",
+    "fallback": "assets/products/rn-wine-pc.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Wine"
+    ],
+    "color_hex": {
+      "Wine": "#763b4b"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "rn-charcoal-heavy",
+    "name": "Charcoal Heavyweight Cotton T-Shirt",
+    "cat": "tshirts",
+    "subcat": "round-neck",
+    "style": "Round Neck T-Shirt",
+    "fabric": "Combed Cotton",
+    "gsm": 240,
+    "spec": "240 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/rn-charcoal-heavy.webp",
+    "fallback": "assets/products/rn-charcoal-heavy.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Charcoal"
+    ],
+    "color_hex": {
+      "Charcoal": "#454545"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "polo-teal-pique",
+    "name": "Teal Cotton Pique Polo",
+    "cat": "tshirts",
+    "subcat": "polo",
+    "style": "Polo T-Shirt",
+    "fabric": "Cotton Pique",
+    "gsm": 220,
+    "spec": "220 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/polo-teal-pique.webp",
+    "fallback": "assets/products/polo-teal-pique.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Teal"
+    ],
+    "color_hex": {
+      "Teal": "#287577"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "polo-burgundy-pc",
+    "name": "Burgundy Pique Polo",
+    "cat": "tshirts",
+    "subcat": "polo",
+    "style": "Polo T-Shirt",
+    "fabric": "PC Pique",
+    "gsm": 200,
+    "spec": "200 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/polo-burgundy-pc.webp",
+    "fallback": "assets/products/polo-burgundy-pc.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Burgundy"
+    ],
+    "color_hex": {
+      "Burgundy": "#773745"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "polo-royal-double",
+    "name": "Royal Blue Double-Pique Polo",
+    "cat": "tshirts",
+    "subcat": "polo",
+    "style": "Polo T-Shirt",
+    "fabric": "Double Pique",
+    "gsm": 240,
+    "spec": "240 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/polo-royal-double.webp",
+    "fallback": "assets/products/polo-royal-double.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Royal Blue"
+    ],
+    "color_hex": {
+      "Royal Blue": "#2855a5"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "polo-white-tipped",
+    "name": "White Tipped-Collar Polo",
+    "cat": "tshirts",
+    "subcat": "polo",
+    "style": "Polo T-Shirt",
+    "fabric": "Cotton Pique",
+    "gsm": 220,
+    "spec": "220 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/polo-white-tipped.webp",
+    "fallback": "assets/products/polo-white-tipped.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "White"
+    ],
+    "color_hex": {
+      "White": "#ffffff"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "polo-dustypink-pique",
+    "name": "Dusty Pink Cotton Pique Polo",
+    "cat": "tshirts",
+    "subcat": "polo",
+    "style": "Polo T-Shirt",
+    "fabric": "Cotton Pique",
+    "gsm": 220,
+    "spec": "220 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/polo-dustypink-pique.webp",
+    "fallback": "assets/products/polo-dustypink-pique.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Dusty Pink"
+    ],
+    "color_hex": {
+      "Dusty Pink": "#ca9ca6"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "os-stone-heavy",
+    "name": "Stone Heavyweight Oversized T-Shirt",
+    "cat": "tshirts",
+    "subcat": "oversized",
+    "style": "Oversized T-Shirt",
+    "fabric": "Combed Cotton",
+    "gsm": 240,
+    "spec": "240 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/os-stone-heavy.webp",
+    "fallback": "assets/products/os-stone-heavy.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Stone"
+    ],
+    "color_hex": {
+      "Stone": "#b8b5a5"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "os-lilac-bio",
+    "name": "Lilac Oversized Cotton T-Shirt",
+    "cat": "tshirts",
+    "subcat": "oversized",
+    "style": "Oversized T-Shirt",
+    "fabric": "Bio-washed Cotton",
+    "gsm": 220,
+    "spec": "220 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/os-lilac-bio.webp",
+    "fallback": "assets/products/os-lilac-bio.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Lilac"
+    ],
+    "color_hex": {
+      "Lilac": "#b2a1c9"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "os-olive-interlock",
+    "name": "Olive Interlock Oversized T-Shirt",
+    "cat": "tshirts",
+    "subcat": "oversized",
+    "style": "Oversized T-Shirt",
+    "fabric": "Cotton Interlock",
+    "gsm": 240,
+    "spec": "240 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/os-olive-interlock.webp",
+    "fallback": "assets/products/os-olive-interlock.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Olive"
+    ],
+    "color_hex": {
+      "Olive": "#747b55"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "os-black-drop",
+    "name": "Black Drop-Shoulder T-Shirt",
+    "cat": "tshirts",
+    "subcat": "oversized",
+    "style": "Oversized T-Shirt",
+    "fabric": "Combed Cotton",
+    "gsm": 240,
+    "spec": "240 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/os-black-drop.webp",
+    "fallback": "assets/products/os-black-drop.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "color_hex": {
+      "Black": "#202020"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "os-coral-pc",
+    "name": "Coral Oversized Cotton-Blend T-Shirt",
+    "cat": "tshirts",
+    "subcat": "oversized",
+    "style": "Oversized T-Shirt",
+    "fabric": "Polyester-Cotton (PC)",
+    "gsm": 220,
+    "spec": "220 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/os-coral-pc.webp",
+    "fallback": "assets/products/os-coral-pc.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Coral"
+    ],
+    "color_hex": {
+      "Coral": "#d88a7d"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "df-cobalt-knit",
+    "name": "Cobalt Knitted Dry-Fit T-Shirt",
+    "cat": "tshirts",
+    "subcat": "dryfit",
+    "style": "Dry-Fit T-Shirt",
+    "fabric": "Knitted Polyester",
+    "gsm": 160,
+    "spec": "160 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/df-cobalt-knit.webp",
+    "fallback": "assets/products/df-cobalt-knit.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Cobalt"
+    ],
+    "color_hex": {
+      "Cobalt": "#2454ad"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "df-forest-dotnet",
+    "name": "Forest Dot-Net Sports T-Shirt",
+    "cat": "tshirts",
+    "subcat": "dryfit",
+    "style": "Dry-Fit T-Shirt",
+    "fabric": "Dot Net",
+    "gsm": 140,
+    "spec": "140 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/df-forest-dotnet.webp",
+    "fallback": "assets/products/df-forest-dotnet.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Forest"
+    ],
+    "color_hex": {
+      "Forest": "#285b45"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "df-orange-performance",
+    "name": "Orange Performance Dry-Fit T-Shirt",
+    "cat": "tshirts",
+    "subcat": "dryfit",
+    "style": "Dry-Fit T-Shirt",
+    "fabric": "Dry Fit",
+    "gsm": 160,
+    "spec": "160 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/df-orange-performance.webp",
+    "fallback": "assets/products/df-orange-performance.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Orange"
+    ],
+    "color_hex": {
+      "Orange": "#e9843f"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "df-white-sarina",
+    "name": "White Sarina Sports T-Shirt",
+    "cat": "tshirts",
+    "subcat": "dryfit",
+    "style": "Dry-Fit T-Shirt",
+    "fabric": "Sarina",
+    "gsm": 140,
+    "spec": "140 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/df-white-sarina.webp",
+    "fallback": "assets/products/df-white-sarina.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "White"
+    ],
+    "color_hex": {
+      "White": "#ffffff"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
     "id": "hd-custom",
     "name": "Custom Hoodie / Jacket",
     "cat": "hoodies",
@@ -458,6 +1083,666 @@ window.LUSTRY_CATALOG = [
     ],
     "inventory_confirmed": false,
     "days": 3,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "hd-black-fleece",
+    "name": "Black Cotton-Fleece Hoodie",
+    "cat": "hoodies",
+    "subcat": "pullover",
+    "style": "Pullover Hoodie",
+    "fabric": "Cotton Fleece",
+    "gsm": 340,
+    "spec": "340 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/hd-black-fleece.webp",
+    "fallback": "assets/products/hd-black-fleece.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "color_hex": {
+      "Black": "#202020"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "hd-wine-fleece",
+    "name": "Wine Cotton-Fleece Hoodie",
+    "cat": "hoodies",
+    "subcat": "pullover",
+    "style": "Pullover Hoodie",
+    "fabric": "Cotton Fleece",
+    "gsm": 340,
+    "spec": "340 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/hd-wine-fleece.webp",
+    "fallback": "assets/products/hd-wine-fleece.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Wine"
+    ],
+    "color_hex": {
+      "Wine": "#763b4b"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "hd-mustard-fleece",
+    "name": "Mustard Cotton-Fleece Hoodie",
+    "cat": "hoodies",
+    "subcat": "pullover",
+    "style": "Pullover Hoodie",
+    "fabric": "Cotton Fleece",
+    "gsm": 340,
+    "spec": "340 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/hd-mustard-fleece.webp",
+    "fallback": "assets/products/hd-mustard-fleece.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Mustard"
+    ],
+    "color_hex": {
+      "Mustard": "#c5a04d"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "hd-sage-terry",
+    "name": "Sage French-Terry Hoodie",
+    "cat": "hoodies",
+    "subcat": "pullover",
+    "style": "Pullover Hoodie",
+    "fabric": "French Terry",
+    "gsm": 300,
+    "spec": "300 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/hd-sage-terry.webp",
+    "fallback": "assets/products/hd-sage-terry.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Sage"
+    ],
+    "color_hex": {
+      "Sage": "#a7b69b"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "hd-teal-brushed",
+    "name": "Teal Brushed-Fleece Hoodie",
+    "cat": "hoodies",
+    "subcat": "pullover",
+    "style": "Pullover Hoodie",
+    "fabric": "Brushed Fleece",
+    "gsm": 320,
+    "spec": "320 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/hd-teal-brushed.webp",
+    "fallback": "assets/products/hd-teal-brushed.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Teal"
+    ],
+    "color_hex": {
+      "Teal": "#287577"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "hd-lavender-blend",
+    "name": "Lavender Cotton-Blend Hoodie",
+    "cat": "hoodies",
+    "subcat": "pullover",
+    "style": "Pullover Hoodie",
+    "fabric": "Cotton Blend",
+    "gsm": 280,
+    "spec": "280 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/hd-lavender-blend.webp",
+    "fallback": "assets/products/hd-lavender-blend.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Lavender"
+    ],
+    "color_hex": {
+      "Lavender": "#aaa0ca"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "hd-royal-fleece",
+    "name": "Royal Blue Cotton-Fleece Hoodie",
+    "cat": "hoodies",
+    "subcat": "pullover",
+    "style": "Pullover Hoodie",
+    "fabric": "Cotton Fleece",
+    "gsm": 340,
+    "spec": "340 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/hd-royal-fleece.webp",
+    "fallback": "assets/products/hd-royal-fleece.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Royal Blue"
+    ],
+    "color_hex": {
+      "Royal Blue": "#2855a5"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "hd-ivory-terry",
+    "name": "Ivory French-Terry Hoodie",
+    "cat": "hoodies",
+    "subcat": "pullover",
+    "style": "Pullover Hoodie",
+    "fabric": "French Terry",
+    "gsm": 300,
+    "spec": "300 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/hd-ivory-terry.webp",
+    "fallback": "assets/products/hd-ivory-terry.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Ivory"
+    ],
+    "color_hex": {
+      "Ivory": "#eee9de"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "hd-sunshine-tiedye",
+    "name": "Sunshine Tie-Dye Hoodie",
+    "cat": "hoodies",
+    "subcat": "pullover",
+    "style": "Pullover Hoodie",
+    "fabric": "Cotton Blend",
+    "gsm": 300,
+    "spec": "300 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/hd-sunshine-tiedye.webp",
+    "fallback": "assets/products/hd-sunshine-tiedye.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Yellow / White"
+    ],
+    "color_hex": {
+      "Yellow / White": "#e9c754"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "hd-coral-tiedye",
+    "name": "Coral Tie-Dye French-Terry Hoodie",
+    "cat": "hoodies",
+    "subcat": "pullover",
+    "style": "Pullover Hoodie",
+    "fabric": "French Terry",
+    "gsm": 300,
+    "spec": "300 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/hd-coral-tiedye.webp",
+    "fallback": "assets/products/hd-coral-tiedye.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Coral / White"
+    ],
+    "color_hex": {
+      "Coral / White": "#dc968c"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "hz-purple-washed",
+    "name": "Washed Purple Zip Hoodie",
+    "cat": "hoodies",
+    "subcat": "zip-up",
+    "style": "Zip-up Hoodie",
+    "fabric": "French Terry",
+    "gsm": 320,
+    "spec": "320 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/hz-purple-washed.webp",
+    "fallback": "assets/products/hz-purple-washed.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Washed Purple"
+    ],
+    "color_hex": {
+      "Washed Purple": "#81738d"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "hz-black-fleece",
+    "name": "Black Cotton-Fleece Zip Hoodie",
+    "cat": "hoodies",
+    "subcat": "zip-up",
+    "style": "Zip-up Hoodie",
+    "fabric": "Cotton Fleece",
+    "gsm": 340,
+    "spec": "340 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/hz-black-fleece.webp",
+    "fallback": "assets/products/hz-black-fleece.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "color_hex": {
+      "Black": "#202020"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "hz-ash-brushed",
+    "name": "Ash Grey Brushed-Fleece Zip Hoodie",
+    "cat": "hoodies",
+    "subcat": "zip-up",
+    "style": "Zip-up Hoodie",
+    "fabric": "Brushed Fleece",
+    "gsm": 320,
+    "spec": "320 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/hz-ash-brushed.webp",
+    "fallback": "assets/products/hz-ash-brushed.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Ash Grey"
+    ],
+    "color_hex": {
+      "Ash Grey": "#a9adb0"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "hz-navy-blend",
+    "name": "Navy Cotton-Blend Zip Hoodie",
+    "cat": "hoodies",
+    "subcat": "zip-up",
+    "style": "Zip-up Hoodie",
+    "fabric": "Cotton Blend",
+    "gsm": 300,
+    "spec": "300 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/hz-navy-blend.webp",
+    "fallback": "assets/products/hz-navy-blend.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Navy"
+    ],
+    "color_hex": {
+      "Navy": "#253653"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "hz-forest-terry",
+    "name": "Forest French-Terry Zip Hoodie",
+    "cat": "hoodies",
+    "subcat": "zip-up",
+    "style": "Zip-up Hoodie",
+    "fabric": "French Terry",
+    "gsm": 300,
+    "spec": "300 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/hz-forest-terry.webp",
+    "fallback": "assets/products/hz-forest-terry.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Forest"
+    ],
+    "color_hex": {
+      "Forest": "#285b45"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "hz-stone-fleece",
+    "name": "Stone Cotton-Fleece Zip Hoodie",
+    "cat": "hoodies",
+    "subcat": "zip-up",
+    "style": "Zip-up Hoodie",
+    "fabric": "Cotton Fleece",
+    "gsm": 340,
+    "spec": "340 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/hz-stone-fleece.webp",
+    "fallback": "assets/products/hz-stone-fleece.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Stone"
+    ],
+    "color_hex": {
+      "Stone": "#b8b5a5"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "sw-charcoal-brushed",
+    "name": "Charcoal Brushed-Fleece Sweatshirt",
+    "cat": "hoodies",
+    "subcat": "sweatshirt",
+    "style": "Crewneck Sweatshirt",
+    "fabric": "Brushed Fleece",
+    "gsm": 300,
+    "spec": "300 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/sw-charcoal-brushed.webp",
+    "fallback": "assets/products/sw-charcoal-brushed.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Charcoal"
+    ],
+    "color_hex": {
+      "Charcoal": "#454545"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "sw-dustyblue-blend",
+    "name": "Dusty Blue Cotton-Blend Sweatshirt",
+    "cat": "hoodies",
+    "subcat": "sweatshirt",
+    "style": "Crewneck Sweatshirt",
+    "fabric": "Cotton Blend",
+    "gsm": 280,
+    "spec": "280 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/sw-dustyblue-blend.webp",
+    "fallback": "assets/products/sw-dustyblue-blend.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Dusty Blue"
+    ],
+    "color_hex": {
+      "Dusty Blue": "#829db3"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "sw-rust-terry",
+    "name": "Rust French-Terry Sweatshirt",
+    "cat": "hoodies",
+    "subcat": "sweatshirt",
+    "style": "Crewneck Sweatshirt",
+    "fabric": "French Terry",
+    "gsm": 300,
+    "spec": "300 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/sw-rust-terry.webp",
+    "fallback": "assets/products/sw-rust-terry.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Rust"
+    ],
+    "color_hex": {
+      "Rust": "#a95437"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "sw-plum-fleece",
+    "name": "Plum Cotton-Fleece Sweatshirt",
+    "cat": "hoodies",
+    "subcat": "sweatshirt",
+    "style": "Crewneck Sweatshirt",
+    "fabric": "Cotton Fleece",
+    "gsm": 340,
+    "spec": "340 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/sw-plum-fleece.webp",
+    "fallback": "assets/products/sw-plum-fleece.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Plum"
+    ],
+    "color_hex": {
+      "Plum": "#654458"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "sw-olive-terry",
+    "name": "Olive French-Terry Sweatshirt",
+    "cat": "hoodies",
+    "subcat": "sweatshirt",
+    "style": "Crewneck Sweatshirt",
+    "fabric": "French Terry",
+    "gsm": 300,
+    "spec": "300 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/sw-olive-terry.webp",
+    "fallback": "assets/products/sw-olive-terry.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Olive"
+    ],
+    "color_hex": {
+      "Olive": "#747b55"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
+    "minq": 1,
+    "image_kind": "ai-concept"
+  },
+  {
+    "id": "sw-offwhite-brushed",
+    "name": "Off-White Brushed-Fleece Sweatshirt",
+    "cat": "hoodies",
+    "subcat": "sweatshirt",
+    "style": "Crewneck Sweatshirt",
+    "fabric": "Brushed Fleece",
+    "gsm": 320,
+    "spec": "320 GSM target · Requested specification; final fabric, colour and construction confirmed with quotation",
+    "demo_price": null,
+    "img": "assets/products/sw-offwhite-brushed.webp",
+    "fallback": "assets/products/sw-offwhite-brushed.webp",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "colors": [
+      "Off-White"
+    ],
+    "color_hex": {
+      "Off-White": "#f0eee6"
+    },
+    "inventory_confirmed": false,
+    "specifications_confirmed": false,
     "minq": 1,
     "image_kind": "ai-concept"
   },
@@ -2955,31 +4240,6 @@ window.LUSTRY_CATALOG = [
     "inventory_confirmed": false,
     "legacy": true,
     "hidden_from_catalog": true
-  },
-  {
-    "id": "os-tee",
-    "name": "The Relaxed Oversized Tee",
-    "cat": "tshirts",
-    "subcat": "oversized",
-    "fabric": "Oversized • cotton",
-    "spec": "220 GSM reference",
-    "demo_price": 549,
-    "img": "assets/products/os-tee.webp",
-    "fallback": "assets/products/os-tee.webp",
-    "sizes": [
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      "Stone",
-      "Forest",
-      "Black"
-    ],
-    "inventory_confirmed": false,
-    "legacy": true,
-    "hidden_from_catalog": false,
-    "image_kind": "ai-concept"
   },
   {
     "id": "polo-pq",

@@ -29,8 +29,10 @@ function isAiConcept(p){return p.image_kind==='ai-concept'}
 function imageSource(p){return isAiConcept(p)?(p.img||p.fallback):(referencePhotos[p.id]||p.img||p.fallback)}
 function imageAlt(p){return (isAiConcept(p)?'AI-generated concept image of ':'Reference image for ')+p.name}
 function imageBadge(p,label='REFERENCE'){return isAiConcept(p)?'':`<span class="product-tag">${label}</span>`}
+function isDryFitProduct(p){return p.subcat==='dryfit'||/dry[ -]?fit/i.test([p.fabric,p.name,p.spec,p.style].join(' '))}
+function fabricCaption(p){return p.specifications_confirmed===false&&Number(p.gsm)>0?p.fabric+' · '+Number(p.gsm)+' GSM target':p.fabric}
 function productImage(p){return `<img loading="lazy" src="${esc(imageSource(p))}"${isAiConcept(p)?' class="ai-product-image"':''} alt="${esc(imageAlt(p))}">`}
-function productCard(p){return `<article class="product-card"><a class="product-photo" href="product.html?id=${encodeURIComponent(p.id)}">${productImage(p)}${imageBadge(p)}<span class="product-circle" aria-hidden="true"><svg class="l-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></span></a><div class="product-bottom"><div><a class="product-name" href="product.html?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a><small>${esc(p.fabric)}</small></div><div class="product-price">${p.demo_price==null?'Request price':money(p.demo_price)}<small>${p.demo_price==null?'On enquiry':'Indicative · '+priceUnit(p)}</small></div></div></article>`}
+function productCard(p){return `<article class="product-card"><a class="product-photo" href="product.html?id=${encodeURIComponent(p.id)}">${productImage(p)}${imageBadge(p)}<span class="product-circle" aria-hidden="true"><svg class="l-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></span></a><div class="product-bottom"><div><a class="product-name" href="product.html?id=${encodeURIComponent(p.id)}">${esc(p.name)}</a><small>${esc(fabricCaption(p))}</small></div><div class="product-price">${p.demo_price==null?'Request price':money(p.demo_price)}<small>${p.demo_price==null?'On enquiry':'Indicative · '+priceUnit(p)}</small></div></div></article>`}
 // Reference photography illustrates product types; it does not verify inventory or specifications.
 const referencePhotos={
  'rn-sarina':'assets/photos/reference-round-neck.jpg', 'rn-cotton':'assets/photos/reference-round-neck.jpg', 'rn-dry':'assets/photos/reference-round-neck.jpg', 'rn-eco':'assets/photos/reference-round-neck.jpg', 'rn-ultra':'assets/photos/reference-round-neck.jpg', 'polo-dry':'assets/photos/reference-polo.jpg', 'polo-eco':'assets/photos/reference-polo.jpg', 'polo-ultra':'assets/photos/reference-polo.jpg', 'polo-men':'assets/photos/reference-polo.jpg', 'polo-emb':'assets/photos/reference-polo.jpg', 'hd-custom':'assets/photos/reference-hoodie.jpg', 'hd-eco':'assets/photos/reference-hoodie.jpg', 'hd-emb':'assets/photos/reference-hoodie.jpg', 'hd-ultra':'assets/photos/reference-hoodie.jpg', 'jk-eco':'assets/photos/reference-hoodie.jpg', 'jk-embeco':'assets/photos/reference-hoodie.jpg', 'jk-high':'assets/photos/reference-hoodie.jpg', 'sw-crew':'assets/photos/reference-sweatshirt.jpg', 'tote':'assets/photos/reference-tote.jpg',
@@ -68,7 +70,7 @@ function common(){
 }
 function homeCard(p,index){
  const link='product.html?id='+encodeURIComponent(p.id),image=imageSource(p);
- return `<article class="product-card l-product"><a class="product-photo" href="${link}"><img src="${esc(image)}"${isAiConcept(p)?' class="ai-product-image"':''} alt="${esc(imageAlt(p))}" width="900" height="900" loading="${index<2?'eager':'lazy'}" ${index===0?'fetchpriority="high"':''}>${imageBadge(p)}</a><div class="product-bottom"><div><a class="product-name" href="${link}">${esc(p.name.replace(/^The /,''))}</a><small>${esc(p.fabric.replace(/ • /g,' · '))}</small></div><a class="l-product-details" href="${link}" aria-label="View ${esc(p.name)}"><svg class="l-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div><a class="l-price-link" href="${link}">${p.demo_price==null?'Request price':money(p.demo_price)} <small>${p.demo_price==null?'On enquiry':'Indicative · '+priceUnit(p)}</small></a></article>`
+ return `<article class="product-card l-product"><a class="product-photo" href="${link}"><img src="${esc(image)}"${isAiConcept(p)?' class="ai-product-image"':''} alt="${esc(imageAlt(p))}" width="900" height="900" loading="${index<2?'eager':'lazy'}" ${index===0?'fetchpriority="high"':''}>${imageBadge(p)}</a><div class="product-bottom"><div><a class="product-name" href="${link}">${esc(p.name.replace(/^The /,''))}</a><small>${esc(fabricCaption(p).replace(/ • /g,' · '))}</small></div><a class="l-product-details" href="${link}" aria-label="View ${esc(p.name)}"><svg class="l-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div><a class="l-price-link" href="${link}">${p.demo_price==null?'Request price':money(p.demo_price)} <small>${p.demo_price==null?'On enquiry':'Indicative · '+priceUnit(p)}</small></a></article>`
 }
 function initHome(){
  const grid=$('#featured-grid'),styleFilters=$('#home-style-filters');if(!grid)return;
@@ -77,7 +79,7 @@ function initHome(){
  if(!Object.hasOwn(catNames,active))active='';if(active!=='tshirts'||!validStyles.has(style))style='';
  function render(){
   const source=active?visibleProducts():['rn-cotton','polo-ultra','hd-eco','sw-crew'].map(id=>P.find(p=>p.id===id));
-  const products=source.filter(p=>p&&(!active||p.cat===active)&&(!style||(style==='dryfit'?/dry[ -]?fit/i.test(p.fabric+' '+p.name+' '+p.spec):p.subcat===style)));
+  const products=source.filter(p=>p&&(!active||p.cat===active)&&(!style||(style==='dryfit'?isDryFitProduct(p):p.subcat===style)));
   grid.innerHTML=active==='merch'?`<div class="l-merch"><span class="l-eyebrow">CUSTOM MERCHANDISE</span><h2>A little more you.</h2><p>Notebooks, bottles, welcome kits and corporate gifts. Tell us what you have in mind; our team will confirm specifications and a quotation.</p><a class="l-button" href="custom.html?category=merch">Build a merchandise brief <svg class="l-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a><small>Custom manufacturing from 25 pieces.</small></div>`:products.map(homeCard).join('');
   $('#collection-title').textContent=active?catNames[active]:'The apparel edit';
   $('#collection-count').textContent=active==='merch'?'Made to your brief':products.length+' products';
@@ -94,53 +96,81 @@ function initHome(){
  render();
 }
 function initShop(){
- let active=url.get('cat')||'', style=url.get('style')||'', search=(url.get('q')||'').toLowerCase().trim(), sort='featured';
+ let active=url.get('cat')||'',style=url.get('style')||'',search=(url.get('q')||'').toLowerCase().trim(),sort=url.get('sort')||'featured';
+ let material=url.get('fabric')||'',colour=url.get('color')||'',weight=url.get('gsm')||'';
  const validStyles=new Set(['round-neck','polo','oversized','dryfit']);
- // Old Polo links remain usable; route them to the T-Shirts > Polo subcategory.
  if(active==='polos'){active='tshirts';style='polo'}
  if(!Object.hasOwn(catNames,active))active='';
  if(active!=='tshirts'||!validStyles.has(style))style='';
- const grid=$('#shop-grid'), subtype=$('#tshirt-subfilters');
- if($('#shop-search'))$('#shop-search').value=url.get('q')||'';
+ if(!['featured','az','low','high'].includes(sort))sort='featured';
+ const grid=$('#shop-grid'),subtype=$('#tshirt-subfilters'),filterPanel=$('#catalogue-filters');
+ const fabricFilter=$('#shop-fabric'),colourFilter=$('#shop-color'),gsmFilter=$('#shop-gsm');
+ const productWeight=p=>Number.isInteger(Number(p.gsm))&&Number(p.gsm)>0?String(Number(p.gsm)):String(p.spec||'').match(/\b(\d{2,3})\s*GSM\b/i)?.[1]||'';
+ const categoryProducts=()=>visibleProducts().filter(p=>!active||p.cat===active);
+ function fillFilter(element,values,label,selected){
+  if(!element)return '';
+  const items=[...new Set(values.filter(Boolean))].sort((a,b)=>element===gsmFilter?Number(a)-Number(b):a.localeCompare(b));
+  element.innerHTML='<option value="">'+label+'</option>'+items.map(value=>'<option value="'+esc(value)+'">'+esc(value)+(element===gsmFilter?' GSM':'')+'</option>').join('');
+  element.disabled=!items.length;element.value=items.includes(selected)?selected:'';
+  return element.value;
+ }
+ function syncFilters(){
+  const products=categoryProducts();
+  material=fillFilter(fabricFilter,products.map(p=>p.fabric),'All fabrics',material);
+  colour=fillFilter(colourFilter,products.flatMap(p=>p.colors||[]),'All colours',colour);
+  weight=fillFilter(gsmFilter,products.map(productWeight),'All GSM',weight);
+ }
  function updateUrl(){
-   const params=new URLSearchParams();
-   if(active)params.set('cat',active);
-   if(active==='tshirts'&&style)params.set('style',style);
-   if(search)params.set('q',search);
-   const next='shop.html'+(params.toString()?'?'+params.toString():'');
-   try{history.replaceState(null,'',next)}catch(_e){/* file:// browser restrictions */}
+  const params=new URLSearchParams(location.search);
+  for(const [key,value]of [['cat',active],['style',active==='tshirts'?style:''],['q',search],['fabric',material],['color',colour],['gsm',weight],['sort',sort==='featured'?'':sort]]){
+   if(value)params.set(key,value);else params.delete(key);
+  }
+  try{history.replaceState(null,'','shop.html'+(params.size?'?'+params.toString():'')+location.hash)}catch{}
  }
  function render(){
-  const arr=visibleProducts().filter(p=>{
-   if(active && p.cat!==active)return false;
+  const arr=categoryProducts().filter(p=>{
    if(active==='tshirts'&&style){
-    if(style==='dryfit'){
-     if(!/dry[ -]?fit/i.test(p.fabric+' '+p.name+' '+p.spec))return false;
-    }else if(p.subcat!==style)return false;
+    if(style==='dryfit'){if(!isDryFitProduct(p))return false;}
+    else if(p.subcat!==style)return false;
    }
-   return (p.name+' '+p.fabric+' '+p.spec).toLowerCase().includes(search);
+   if(material&&p.fabric!==material)return false;
+   if(colour&&!(p.colors||[]).includes(colour))return false;
+   if(weight&&productWeight(p)!==weight)return false;
+   const searchable=[p.name,p.fabric,p.spec,p.style,p.subcat,...(p.colors||[]),productWeight(p)?productWeight(p)+' GSM':''].join(' ').toLowerCase();
+   return searchable.includes(search);
   });
   if(sort==='az')arr.sort((a,b)=>a.name.localeCompare(b.name));
   if(sort==='low')arr.sort((a,b)=>(a.demo_price??Infinity)-(b.demo_price??Infinity));
   if(sort==='high')arr.sort((a,b)=>(b.demo_price??-1)-(a.demo_price??-1));
-  grid.innerHTML=active==='merch'?`<div class="empty-state" style="grid-column:1/-1"><p class="eyebrow">MADE FOR YOUR ORGANISATION</p><h2>Merchandise with <em>your mark.</em></h2><p>Discuss pens, notebooks, bag tags, bottles and welcome kits with our team. Product specifications, branding feasibility and prices are confirmed in your quotation. Custom manufacturing starts at 25 pieces.</p><a class="btn btn-dark" href="custom.html?category=merch">Build a merchandise brief ↗</a></div>`:arr.length?arr.map(productCard).join(''):`<div class="empty-state" style="grid-column:1/-1"><h2>No matches yet.</h2><p>Try another category or keyword.</p><a class="btn btn-dark" href="custom.html">Custom enquiries ↗</a></div>`;
+  grid.innerHTML=active==='merch'?`<div class="empty-state" style="grid-column:1/-1"><p class="eyebrow">MADE FOR YOUR ORGANISATION</p><h2>Merchandise with <em>your mark.</em></h2><p>Discuss pens, notebooks, bag tags, bottles and welcome kits with our team. Product specifications, branding feasibility and prices are confirmed in your quotation. Custom manufacturing starts at 25 pieces.</p><a class="btn btn-dark" href="custom.html?category=merch">Build a merchandise brief ↗</a></div>`:arr.length?arr.map(productCard).join(''):`<div class="empty-state" style="grid-column:1/-1"><h2>No matches yet.</h2><p>Try another fabric, colour, GSM or keyword, or clear the filters.</p><button type="button" class="btn btn-outline" data-clear-catalogue>Clear filters</button> <a class="text-link" href="custom.html">Custom enquiries ↗</a></div>`;
   $('#result-count').textContent=active==='merch'?'CUSTOM MERCHANDISE / QUOTATION ONLY':arr.length+' PIECES IN THE EDIT';
+  const count=[material,colour,weight].filter(Boolean).length;
+  if($('#shop-filter-status'))$('#shop-filter-status').textContent=count?count+' selected':'';
   $$('[data-cat]').forEach(b=>{const chosen=b.dataset.cat===active;b.classList.toggle('is-active',chosen);if(chosen)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
   if(subtype){subtype.hidden=active!=='tshirts';$$('[data-style]',subtype).forEach(b=>{const chosen=b.dataset.style===style;b.classList.toggle('is-active',chosen);b.setAttribute('aria-pressed',String(chosen))})}
+  $$('[data-clear-catalogue]',grid).forEach(button=>button.addEventListener('click',clearFilters));
  }
- $$('[data-cat]').forEach(b=>b.addEventListener('click',ev=>{if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.button!==0)return;ev.preventDefault();active=b.dataset.cat;style='';updateUrl();render()}));
+ function clearFilters(){
+  style='';search='';material='';colour='';weight='';$('#shop-search').value='';syncFilters();updateUrl();render();
+ }
+ $$('[data-cat]').forEach(b=>b.addEventListener('click',ev=>{if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.button!==0)return;ev.preventDefault();active=b.dataset.cat;style='';material='';colour='';weight='';syncFilters();updateUrl();render()}));
  if(subtype)$$('[data-style]',subtype).forEach(b=>b.addEventListener('click',()=>{style=b.dataset.style;updateUrl();render()}));
+ for(const [element,key]of [[fabricFilter,'fabric'],[colourFilter,'color'],[gsmFilter,'gsm']])element?.addEventListener('change',()=>{if(key==='fabric')material=element.value;if(key==='color')colour=element.value;if(key==='gsm')weight=element.value;updateUrl();render()});
+ $('#shop-search').value=url.get('q')||'';$('#shop-sort').value=sort;
  $('#shop-search').addEventListener('input',e=>{search=e.target.value.trim().toLowerCase();updateUrl();render()});
- $('#shop-sort').addEventListener('change',e=>{sort=e.target.value;render()});
- updateUrl();render();
+ $('#shop-sort').addEventListener('change',e=>{sort=e.target.value;updateUrl();render()});
+ $('#shop-clear-filters')?.addEventListener('click',clearFilters);
+ syncFilters();if(filterPanel&&(material||colour||weight))filterPanel.open=true;updateUrl();render();
 }
-function initProduct(){const p=P.find(x=>x.id===url.get('id'));const e=$('#product-detail');if(!p){e.innerHTML=`<div class="empty-state"><h2>Piece not found.</h2><a href="shop.html" class="btn btn-dark">Return to collection ↗</a></div>`;return;}document.title=p.name+' | Lustry';let color=p.colors[0],size=p.sizes[0],quantity=1;const studioProduct=['tote','bag-nw'].includes(p.id)?'tote':p.cat==='tshirts'?'tee':p.id==='bp-lap'?'backpack':'';const colorMap={White:'#ffffff',Forest:'#214636',Ivory:'#eee9de',Charcoal:'#454545',Black:'#202020',Navy:'#253653',Stone:'#b8b5a5'};
- function render(){e.innerHTML=`<div class="product-page"><div class="detail-image">${productImage(p)}${imageBadge(p,'ILLUSTRATIVE IMAGE')}</div><div class="detail-info"><div class="breadcrumb"><a href="index.html">Home</a> / <a href="shop.html?cat=${p.cat}">${catNames[p.cat]}</a> / ${esc(p.name)}</div><p class="eyebrow">THE COLLECTION / PRODUCT PREVIEW</p><h1>${esc(p.name)}</h1><p class="detail-sub">${esc(p.fabric)} · ${esc(p.spec)}</p><div class="detail-price">${p.demo_price==null?'Request price':money(p.demo_price)} ${p.demo_price==null?'':'<small>DEMO / NOT FINAL · '+esc(priceUnit(p))+'</small>'}</div><div class="notice">${p.hidden_from_catalog?'This is an earlier catalogue reference. Browse the current catalogue for new selections. ':''}${isAiConcept(p)?'This AI-generated concept is not a verified production photograph. ':'This is a design demonstration. '}Product colour, sizes, price and stock are not confirmed. Cart is a preview only, with no checkout or payment.</div><div class="detail-option"><strong>Colour: ${esc(color)}</strong><div class="swatches">${p.colors.map(c=>`<button type="button" class="swatch ${c===color?'selected':''}" aria-label="Select ${esc(c)}" title="${esc(c)}" aria-pressed="${c===color}" data-colour="${esc(c)}"><span style="background:${colorMap[c]||'#999'}"></span></button>`).join('')}</div></div><div class="detail-option"><strong>Size</strong><div class="sizes">${p.sizes.map(s=>`<button type="button" class="size-btn ${s===size?'selected':''}" aria-pressed="${s===size}" data-size="${esc(s)}">${esc(s)}</button>`).join('')}</div></div><div class="detail-option"><strong>${packSize(p)>1?'Quantity (sets of '+packSize(p)+' pieces)':'Quantity'}</strong><input type="number" id="product-qty" aria-label="Quantity" min="1" max="500" step="1" value="${esc(quantity)}"></div><div class="detail-actions">${p.demo_price!=null?`<button id="add-demo-cart" type="button" class="btn btn-dark">Add to demo bag <span>↗</span></button>`:''}<a href="custom.html?product=${encodeURIComponent(p.id)}" class="btn btn-outline">Need bulk 25+? ↗</a></div>${studioProduct?`<p><a class="text-link" href="design.html?product=${studioProduct}">Preview your branding in the Design Studio ↗</a></p>`:''}<p class="detail-note">No retail order or payment is created. For actual retail availability please contact Lustry.</p><a class="text-link" style="margin-top:15px" href="https://wa.me/919119076674" target="_blank" rel="noopener">Ask about availability ↗</a></div></div>`;
- $$('[data-colour]',e).forEach(b=>b.addEventListener('click',()=>{color=b.dataset.colour;render();$$('[data-colour]',e).find(x=>x.dataset.colour===color)?.focus()}));$$('[data-size]',e).forEach(b=>b.addEventListener('click',()=>{size=b.dataset.size;render();$$('[data-size]',e).find(x=>x.dataset.size===size)?.focus()}));$('#product-qty').addEventListener('input',ev=>{quantity=ev.target.value});$('#add-demo-cart')?.addEventListener('click',()=>{const raw=Number($('#product-qty').value);if(!Number.isInteger(raw)||raw<1||raw>500){toast('Select a quantity between 1 and 500.');return}const rows=store.read(),key=[p.id,color,size].join('|'),line=rows.find(r=>r.key===key);if(line)line.quantity=Math.min(500,line.quantity+raw);else rows.push({key,id:p.id,color,size,quantity:raw});if(store.write(rows))toast('Added to demo bag — no order placed.')});}render();$('#related-grid').innerHTML=visibleProducts().filter(x=>x.id!==p.id&&(x.cat===p.cat)).slice(0,4).concat(visibleProducts().filter(x=>x.id!==p.id&&x.cat!==p.cat).slice(0,4)).slice(0,4).map(productCard).join('')}
+function initProduct(){const p=P.find(x=>x.id===url.get('id'));const e=$('#product-detail');if(!p){e.innerHTML=`<div class="empty-state"><h2>Piece not found.</h2><a href="shop.html" class="btn btn-dark">Return to collection ↗</a></div>`;return;}document.title=p.name+' | Lustry';let color=p.colors.includes(url.get('color'))?url.get('color'):p.colors[0],size=p.sizes.includes(url.get('size'))?url.get('size'):p.sizes[0],quantity=1;const studioProduct=['tote','bag-nw'].includes(p.id)?'tote':p.cat==='tshirts'?'tee':p.id==='bp-lap'?'backpack':'';const colorMap={White:'#ffffff',Forest:'#214636',Ivory:'#eee9de',Charcoal:'#454545',Black:'#202020',Navy:'#253653',Stone:'#b8b5a5'};
+ const swatchColour=c=>/^#[0-9a-f]{6}$/i.test(p.color_hex?.[c]||'')?p.color_hex[c]:(colorMap[c]||'#999');
+ function quoteLink(){const params=new URLSearchParams({product:p.id,color,size});const n=Number(quantity);if(Number.isInteger(n)&&n>0&&n<=500)params.set('quantity',String(n));return 'custom.html?'+params.toString()}
+ function render(){e.innerHTML=`<div class="product-page"><div class="detail-image">${productImage(p)}${imageBadge(p,'ILLUSTRATIVE IMAGE')}</div><div class="detail-info"><div class="breadcrumb"><a href="index.html">Home</a> / <a href="shop.html?cat=${p.cat}">${catNames[p.cat]}</a> / ${esc(p.name)}</div><p class="eyebrow">THE COLLECTION / PRODUCT PREVIEW</p><h1>${esc(p.name)}</h1><p class="detail-sub">${esc(p.fabric)} · ${esc(p.spec)}</p><div class="detail-price">${p.demo_price==null?'Request price':money(p.demo_price)} ${p.demo_price==null?'':'<small>DEMO / NOT FINAL · '+esc(priceUnit(p))+'</small>'}</div><div class="notice">${p.hidden_from_catalog?'This is an earlier catalogue reference. Browse the current catalogue for new selections. ':''}${isAiConcept(p)?'This AI-generated concept is not a verified production photograph. ':'This is a design demonstration. '}Product ${p.specifications_confirmed===false?'fabric, GSM, ':''}colour, sizes, price and stock are not confirmed. Cart is a preview only, with no checkout or payment.</div><div class="detail-option"><strong>Colour: ${esc(color)}</strong><div class="swatches">${p.colors.map(c=>`<button type="button" class="swatch ${c===color?'selected':''}" aria-label="Select ${esc(c)}" title="${esc(c)}" aria-pressed="${c===color}" data-colour="${esc(c)}"><span style="background:${swatchColour(c)}"></span></button>`).join('')}</div></div><div class="detail-option"><strong>Size</strong><div class="sizes">${p.sizes.map(s=>`<button type="button" class="size-btn ${s===size?'selected':''}" aria-pressed="${s===size}" data-size="${esc(s)}">${esc(s)}</button>`).join('')}</div></div><div class="detail-option"><strong>${packSize(p)>1?'Quantity (sets of '+packSize(p)+' pieces)':'Quantity'}</strong><input type="number" id="product-qty" aria-label="Quantity" min="1" max="500" step="1" value="${esc(quantity)}"></div><div class="detail-actions">${p.demo_price!=null?`<button id="add-demo-cart" type="button" class="btn btn-dark">Add to demo bag <span>↗</span></button>`:''}<a id="product-quote" href="${esc(quoteLink())}" class="btn btn-outline">${p.demo_price==null?'Request quotation (25+)':'Need bulk 25+?'} ↗</a></div>${studioProduct?`<p><a class="text-link" href="design.html?product=${studioProduct}">Preview your branding in the Design Studio ↗</a></p>`:''}<p class="detail-note">No retail order or payment is created. For actual retail availability please contact Lustry.</p><a class="text-link" style="margin-top:15px" href="https://wa.me/919119076674" target="_blank" rel="noopener">Ask about availability ↗</a></div></div>`;
+ $$('[data-colour]',e).forEach(b=>b.addEventListener('click',()=>{color=b.dataset.colour;render();$$('[data-colour]',e).find(x=>x.dataset.colour===color)?.focus()}));$$('[data-size]',e).forEach(b=>b.addEventListener('click',()=>{size=b.dataset.size;render();$$('[data-size]',e).find(x=>x.dataset.size===size)?.focus()}));$('#product-qty').addEventListener('input',ev=>{quantity=ev.target.value;$('#product-quote').href=quoteLink()});$('#add-demo-cart')?.addEventListener('click',()=>{const raw=Number($('#product-qty').value);if(!Number.isInteger(raw)||raw<1||raw>500){toast('Select a quantity between 1 and 500.');return}const rows=store.read(),key=[p.id,color,size].join('|'),line=rows.find(r=>r.key===key);if(line)line.quantity=Math.min(500,line.quantity+raw);else rows.push({key,id:p.id,color,size,quantity:raw});if(store.write(rows))toast('Added to demo bag — no order placed.')});}render();$('#related-grid').innerHTML=visibleProducts().filter(x=>x.id!==p.id&&(x.cat===p.cat)).slice(0,4).concat(visibleProducts().filter(x=>x.id!==p.id&&x.cat!==p.cat).slice(0,4)).slice(0,4).map(productCard).join('')}
 function initCart(){const e=$('#cart-items'),sum=$('#cart-summary');function render(){const saved=store.read();if(store.adjusted&&!$('#catalogue-cart-notice')){const note=document.createElement('p');note.id='catalogue-cart-notice';note.className='notice';note.textContent='Some saved selections no longer match the updated catalogue and were omitted. Please review your bag or contact Lustry.';e.before(note)}const cart=saved.filter(x=>P.some(p=>p.id===x.id)&&Number.isInteger(+x.quantity)&&+x.quantity>0);if(cart.length!==store.read().length)store.write(cart);if(!cart.length){e.innerHTML='<div class="empty-state"><span>↗</span><h2>Your bag is empty.</h2><p>Explore our collection and build a demo selection.</p><a class="btn btn-dark" href="shop.html">Explore the edit ↗</a></div>';sum.innerHTML='<h3>Nothing in your bag.</h3><p>Retail checkout is not connected. Explore products or submit a bulk manufacturing enquiry.</p><a class="text-link" href="custom.html">Custom manufacturing ↗</a>';return}let total=0;e.innerHTML=cart.map((line,i)=>{const p=P.find(p=>p.id===line.id);total+=(p.demo_price||0)*line.quantity;return `<div class="cart-row">${productImage(p)}<div><h3>${esc(p.name)}</h3><p>${esc(line.color)} / ${esc(line.size)}${packSize(p)>1?' · Set of '+packSize(p)+' pieces':''}</p><div class="cart-controls"><label class="sr-only" for="cart-qty-${i}">Quantity for ${esc(p.name)}</label><input type="number" min="1" max="500" step="1" value="${line.quantity}" id="cart-qty-${i}" data-q="${i}"> <button data-remove="${i}" type="button">Remove</button></div></div><div class="product-price">${money((p.demo_price||0)*line.quantity)}<small>Demo total</small></div></div>`}).join('');sum.innerHTML=`<h3>Bag summary</h3><div class="cart-line"><span>Items</span><b>${cart.reduce((n,x)=>n+x.quantity,0)}</b></div><div class="cart-line"><span>Illustrative subtotal</span><strong>${money(total)}</strong></div><p>Product prices are not approved. Shipping, taxes and stock availability are not calculated. No payment is collected.</p><button class="btn btn-dark" disabled aria-disabled="true">Checkout not yet available</button><a class="text-link" href="shop.html" style="margin-top:27px">Continue exploring ↗</a>`;$$('[data-q]').forEach(inp=>inp.addEventListener('change',()=>{const n=Number(inp.value);if(!Number.isInteger(n)||n<1||n>500){toast('Use quantity 1–500.');render();return}const rows=store.read();rows[Number(inp.dataset.q)].quantity=n;store.write(rows);render()}));$$('[data-remove]').forEach(b=>b.addEventListener('click',()=>{const rows=store.read();rows.splice(Number(b.dataset.remove),1);store.write(rows);render()}));}render()}
 const options={
  apparel:{label:'T-shirts',styles:['Round Neck T-Shirt','Polo T-Shirt','Oversized T-Shirt','Dry-Fit T-Shirt'],fabrics:['Sarina','Cotton Matty','Polyester','Knitted Polyester','Dry Fit','Dot Net','Combed Cotton','Bio-washed Cotton','Polyester-Cotton (PC)','Cotton Pique','PC Pique','Double Pique','Cotton Interlock'],gsm:['90','120','140','160','180','200','220','240'],brand:['none','Screen printing','DTF','DTG','Embroidery','Sublimation'],db:'T-shirts',key:'tee'},
- hoodies:{label:'Hoodies & sweatshirts',styles:['Pullover Hoodie','Zip-up Hoodie','Crewneck Sweatshirt'],fabrics:['French Terry','Fleece','Cotton Blend'],gsm:['240','280','300','320','350','400'],brand:['none','Screen printing','DTF','Embroidery'],db:'Hoodies & sweatshirts',key:'hoodie'},
+ hoodies:{label:'Hoodies & sweatshirts',styles:['Pullover Hoodie','Zip-up Hoodie','Crewneck Sweatshirt'],fabrics:['French Terry','Fleece','Cotton Blend','Cotton Fleece','Brushed Fleece'],gsm:['240','280','300','320','340','350','400'],brand:['none','Screen printing','DTF','Embroidery'],db:'Hoodies & sweatshirts',key:'hoodie'},
  bags:{label:'Bags & backpacks',styles:['Non-woven Bag','Cotton Tote Bag','Canvas Tote Bag','Pittu Bag','Laptop Backpack','Laptop Sleeve','School Backpack','Institute Bag','Seminar Bag','Corporate Bag','Other bag (confirm with team)'],fabrics:['Non-woven','Polyester','Cotton','Canvas','210D Polyester','Oxford','Mesh','Padded polyester','Twill'],gsm:[],brand:['none','Screen printing','DTF','Embroidery'],db:'Bags & backpacks',key:'backpack'},
  merch:{label:'Corporate merchandise',styles:['Pens','Bag tags','Notebooks','Water bottles','Welcome kits','Other corporate gifts','Other custom product'],fabrics:['Standard (confirm with team)'],gsm:[],brand:['none','Screen printing','Embroidery (where suitable)','Other branding (confirm)'],db:'Corporate merchandise',key:'merch'}
 };
@@ -161,18 +191,27 @@ function prefillBrief(){
   const isJacket=product.cat==='hoodies'&&/jacket/i.test(product.name);
   cat.value=product.cat==='tshirts'?'apparel':product.cat==='hoodies'&&!isJacket?'hoodies':product.cat==='bags'?'bags':'merch';syncFields();
   const styles={'round-neck':'Round Neck T-Shirt',polo:'Polo T-Shirt',oversized:'Oversized T-Shirt',dryfit:'Dry-Fit T-Shirt'};
-  if(cat.value==='apparel')style.value=/dry[ -]?fit/i.test(product.name)?'Dry-Fit T-Shirt':styles[product.subcat]||'Round Neck T-Shirt';
-  else if(cat.value==='hoodies')style.value=/sweatshirt|crew/i.test(product.name)?'Crewneck Sweatshirt':'Pullover Hoodie';
+  if(options[cat.value].styles.includes(product.style))style.value=product.style;
+  else if(cat.value==='apparel')style.value=/dry[ -]?fit/i.test(product.name)?'Dry-Fit T-Shirt':styles[product.subcat]||'Round Neck T-Shirt';
+  else if(cat.value==='hoodies')style.value=/sweatshirt|crew/i.test(product.name)?'Crewneck Sweatshirt':/zip/i.test(product.name)?'Zip-up Hoodie':'Pullover Hoodie';
   else if(cat.value==='bags')style.value=['tote','bag-nw'].includes(product.id)?'Cotton Tote Bag':'Other bag (confirm with team)';
   else style.value='Other custom product';
   if(cat.value!=='merch'){
    const normalize=value=>String(value).toLowerCase().replace(/[^a-z0-9]/g,'');
    const match=[...fabric.options].find(o=>o.value&&normalize(o.value)===normalize(product.fabric));
-   fabric.value=match?match.value:/dry[ -]?fit/i.test(product.fabric)?'Dry Fit':'';
+   if(match)fabric.value=match.value;
+   else if(/dry[ -]?fit/i.test(product.fabric))fabric.value='Dry Fit';
+   else if(String(product.fabric||'').trim()){const requested=String(product.fabric).trim().slice(0,100);fabric.add(new Option(requested+' (confirm with team)',requested));fabric.value=requested;}
+   else fabric.value='';
+   const target=Number(product.gsm)||Number(String(product.spec||'').match(/\b(\d{2,3})\s*GSM\b/i)?.[1]);
+   if(Number.isInteger(target)&&target>0&&target<=1000&&!gsm.disabled){const value=String(target);if(![...gsm.options].some(o=>o.value===value))gsm.add(new Option(value+' (confirm with team)',value));gsm.value=value;}
   }
-  const pieces=packSize(product);qty.value=String(pieces>1?Math.ceil(25/pieces)*pieces:25);
+  const selectedColour=(product.colors||[]).includes(url.get('color'))?url.get('color'):product.colors?.[0]||'';
+  const selectedSize=(product.sizes||[]).includes(url.get('size'))?url.get('size'):'';
+  form.elements.namedItem('color').value=selectedColour;
+  const pieces=packSize(product),requestedQuantity=Number(url.get('quantity')),minimum=Number.isInteger(requestedQuantity)&&requestedQuantity>=25&&requestedQuantity<=100000?requestedQuantity:25;qty.value=String(pieces>1?Math.ceil(minimum/pieces)*pieces:minimum);
   const note=document.createElement('p');note.id='catalogue-brief-notice';note.className='notice';note.textContent='Catalogue enquiry: '+product.name+'. Confirm the material and branding below. Specifications, availability, delivery and final pricing need Lustry approval.';form.before(note);
-  form.elements.namedItem('design').value='Catalogue reference: '+product.name+' (SKU '+product.id+'). '+(pieces>1?'Catalogue price refers to a set of '+pieces+' pieces. ':'')+'Please confirm exact product, fabric, sizes, colours, branding, availability, delivery and final pricing.';estimate();
+  form.elements.namedItem('design').value='Catalogue reference: '+product.name+' (SKU '+product.id+'). '+(pieces>1?'Catalogue price refers to a set of '+pieces+' pieces. ':'')+(selectedColour?'Requested colour: '+selectedColour+'. ':'')+(selectedSize?'Preferred size: '+selectedSize+'. ':'')+(product.style?'Requested style: '+product.style+'. ':'')+(product.fabric?'Requested fabric: '+product.fabric+'. ':'')+(product.gsm?'Target GSM: '+product.gsm+'. ':'')+'Please confirm exact product, fabric, sizes, colours, branding, availability, delivery and final pricing.';estimate();
  }
  if(url.get('source')!=='studio')return;
  try{

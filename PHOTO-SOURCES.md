@@ -1,6 +1,63 @@
 # Storefront reference photography
 
-## Current product concepts — 12 November 2026
+## PDF-inspired apparel expansion — 16 November 2026
+
+The catalogue now contains **60 apparel references: 30 T-shirts and 30 hoodies, sweatshirts and jackets**, within 180 visible products (187 stored references, including seven hidden legacy entries). This update adds 42 quote-only concepts to the previous 18 apparel references. Each new entry has a separately generated, unbranded OpenAI `image_gen` image in `assets/products/<product-id>.webp`; the existing product images remain assigned to their original products.
+
+The owner supplied a 59-page PDF of unordered garment examples and colour charts. Every page was visually reviewed. Front/back views of one garment were treated as one reference, and composite colour charts were treated as palettes. Supplier logos, school/corporate branding, watermarks and example photos were not republished as Lustry product photography. The original PDF, extracted originals and planning files are not website assets.
+
+Page 7 explicitly shows a **Cotton Fleece, 340 GSM, 72-inch** chart with 23 filled colour swatches. Colour names/hex values are approximate screen references. The other composition/GSM choices are requested catalogue configurations, not verified stock, supplier certifications, tested fabric measurements or confirmed manufacturing capabilities. The PDF's automatic text extraction timed out; the chart wording and examples were verified visually instead.
+
+All 42 new entries have `demo_price: null`, `inventory_confirmed: false` and `specifications_confirmed: false`. They display Request price and do not enter the demo bag. Their fabric, colour, construction, sizes and GSM require a Lustry-approved quotation. Product details and Quick View retain accurate generated-concept descriptions and alternative text, without AI CONCEPT overlay labels. Manufacturing MOQ25 and existing discount tiers remain unchanged.
+
+| Product ID / image filename (`.webp`) | Requested fabric | Target GSM | Colour reference | PDF example pages |
+| --- | --- | --- | --- | --- |
+| `rn-ivory-combed` | Combed Cotton | 180 | Ivory | 20, 22 |
+| `rn-sage-bio` | Bio-washed Cotton | 180 | Sage | 20, 22 |
+| `rn-rust-matty` | Cotton Matty | 200 | Rust | 20, 58 |
+| `rn-sky-interlock` | Cotton Interlock | 220 | Sky Blue | 20, 22 |
+| `rn-wine-pc` | Polyester-Cotton (PC) | 180 | Wine | 20, 22 |
+| `rn-charcoal-heavy` | Combed Cotton | 240 | Charcoal | 20, 22 |
+| `polo-teal-pique` | Cotton Pique | 220 | Teal | 43, 44 |
+| `polo-burgundy-pc` | PC Pique | 200 | Burgundy | 42 |
+| `polo-royal-double` | Double Pique | 240 | Royal Blue | 58 |
+| `polo-white-tipped` | Cotton Pique | 220 | White | 52, 53 |
+| `polo-dustypink-pique` | Cotton Pique | 220 | Dusty Pink | 26 |
+| `os-stone-heavy` | Combed Cotton | 240 | Stone | 20, 22 |
+| `os-lilac-bio` | Bio-washed Cotton | 220 | Lilac | 20, 22 |
+| `os-olive-interlock` | Cotton Interlock | 240 | Olive | 20, 22 |
+| `os-black-drop` | Combed Cotton | 240 | Black | 20 |
+| `os-coral-pc` | Polyester-Cotton (PC) | 220 | Coral | 20, 22 |
+| `df-cobalt-knit` | Knitted Polyester | 160 | Cobalt | 31, 59 |
+| `df-forest-dotnet` | Dot Net | 140 | Forest | 31, 58 |
+| `df-orange-performance` | Dry Fit | 160 | Orange | 31, 58 |
+| `df-white-sarina` | Sarina | 140 | White | 31, 40 |
+| `hd-black-fleece` | Cotton Fleece | 340 | Black | 7, 16 |
+| `hd-wine-fleece` | Cotton Fleece | 340 | Wine | 7, 16 |
+| `hd-mustard-fleece` | Cotton Fleece | 340 | Mustard | 7, 16 |
+| `hd-sage-terry` | French Terry | 300 | Sage | 7, 16 |
+| `hd-teal-brushed` | Brushed Fleece | 320 | Teal | 7, 16 |
+| `hd-lavender-blend` | Cotton Blend | 280 | Lavender | 7, 16 |
+| `hd-royal-fleece` | Cotton Fleece | 340 | Royal Blue | 7, 16 |
+| `hd-ivory-terry` | French Terry | 300 | Ivory | 7, 16 |
+| `hd-sunshine-tiedye` | Cotton Blend | 300 | Yellow / White | 10 |
+| `hd-coral-tiedye` | French Terry | 300 | Coral / White | 11 |
+| `hz-purple-washed` | French Terry | 320 | Washed Purple | 8 |
+| `hz-black-fleece` | Cotton Fleece | 340 | Black | 24, 25 |
+| `hz-ash-brushed` | Brushed Fleece | 320 | Ash Grey | 7 |
+| `hz-navy-blend` | Cotton Blend | 300 | Navy | 7 |
+| `hz-forest-terry` | French Terry | 300 | Forest | 7 |
+| `hz-stone-fleece` | Cotton Fleece | 340 | Stone | 7 |
+| `sw-charcoal-brushed` | Brushed Fleece | 300 | Charcoal | 7 |
+| `sw-dustyblue-blend` | Cotton Blend | 280 | Dusty Blue | 7, 22 |
+| `sw-rust-terry` | French Terry | 300 | Rust | 7 |
+| `sw-plum-fleece` | Cotton Fleece | 340 | Plum | 7, 22 |
+| `sw-olive-terry` | French Terry | 300 | Olive | 7, 22 |
+| `sw-offwhite-brushed` | Brushed Fleece | 320 | Off-White | 7 |
+
+Each final image preserves the full garment silhouette. Only optimized delivery images are public; original generation files remain outside the website bundle.
+
+## Initial product concepts — 12 November 2026
 
 The 36 visible non-bag products now each use a separately generated, unbranded OpenAI `image_gen` concept in `assets/products/<product-id>.webp`. These replace the shared reference photographs and illustrations on their product cards, details, cart images and quick views. All 138 visible products have distinct image paths and distinct SHA-256 file contents, including the existing 102 bag images.
 
